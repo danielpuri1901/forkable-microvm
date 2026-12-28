@@ -1,7 +1,5 @@
 # forkable-microvm
 
-Work in progress, no results yet.
-
 Fork a running microVM on an Apple Silicon Mac.
 The copy starts with the same memory and the same registers as the original.
 It is written in Rust with no crates.
@@ -164,7 +162,7 @@ Only the tests catch it.
 - The time includes starting a new process for each copy, for the fork and for the baseline.
 - The numbers come from one Mac that was busy with other work. Look at the spread, not only the median.
 - Extra memory is the physical footprint that macOS reports for the processes. It is not a measure of the whole system.
-- The VM tests have passed on a real Mac only. The CI workflow has not run yet. Its runner is a virtual machine that may refuse to create a VM, and then those tests are skipped there.
+- The four tests that need a VM have passed on a real Mac only. GitHub's macOS runner cannot create a VM, so CI skips them and runs the three tests that work without one.
 
 ## Similar projects
 
