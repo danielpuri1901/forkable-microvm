@@ -118,7 +118,7 @@ The new process maps the memory, creates a VM, loads the 41 saved registers and 
 The kernel copies a page only when one side writes to it.
 
 The planted bug changes one flag, so that the copies get the memory itself and not a copy-on-write view.
-`isolate` then reports that the original and the copies see the writes of each other ([results/checks.txt](results/checks.txt) has the clean run).
+`isolate` then reports that the original and the copies see the writes of each other ([results/checks.txt](results/checks.txt) has both runs).
 
 ## Two copies draw the same "random" number
 
@@ -168,7 +168,8 @@ Only the tests catch it.
 
 ## Similar projects
 
-These projects do much more than this one, and they boot real Linux.
+The first four do much more than this one, and they boot real Linux.
+skiff is the closest: its guest is also a small stand-in program.
 
 - [ignition](https://github.com/vadika/ignition): a microVM for Apple Silicon with snapshot, restore and clones.
 - [flintvm](https://github.com/codyde/flintvm): Linux microVMs on Apple Silicon, built on ignition and libkrun.
