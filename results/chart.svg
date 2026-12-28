@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222">
+<rect width="720" height="420" fill="#fff"/>
+<text x="62" y="22" font-size="16">Time of one fork of a 512 MB guest, including the writes of the copy</text>
+<path d="M62 368.0H700" stroke="#ddd"/><text x="54" y="372.0" text-anchor="end">0</text>
+<path d="M62 316.0H700" stroke="#ddd"/><text x="54" y="320.0" text-anchor="end">100</text>
+<path d="M62 264.0H700" stroke="#ddd"/><text x="54" y="268.0" text-anchor="end">200</text>
+<path d="M62 212.0H700" stroke="#ddd"/><text x="54" y="216.0" text-anchor="end">300</text>
+<path d="M62 160.0H700" stroke="#ddd"/><text x="54" y="164.0" text-anchor="end">400</text>
+<path d="M62 108.0H700" stroke="#ddd"/><text x="54" y="112.0" text-anchor="end">500</text>
+<path d="M62 56.0H700" stroke="#ddd"/><text x="54" y="60.0" text-anchor="end">600</text>
+<text x="62.0" y="386" text-anchor="middle">1</text>
+<text x="141.8" y="386" text-anchor="middle">2</text>
+<text x="221.5" y="386" text-anchor="middle">4</text>
+<text x="301.2" y="386" text-anchor="middle">8</text>
+<text x="381.0" y="386" text-anchor="middle">16</text>
+<text x="460.8" y="386" text-anchor="middle">32</text>
+<text x="540.5" y="386" text-anchor="middle">64</text>
+<text x="620.2" y="386" text-anchor="middle">128</text>
+<text x="700.0" y="386" text-anchor="middle">256</text>
+<text x="391.0" y="408" text-anchor="middle">MB the copy writes after the fork (log scale)</text>
+<text transform="translate(16 212.0) rotate(-90)" text-anchor="middle">milliseconds, median (bar: min to max)</text>
+<polyline fill="none" stroke="#b45309" stroke-width="2" points="62.0,286.6 141.8,315.8 221.5,315.1 301.2,317.6 381.0,313.0 460.8,311.9 540.5,303.8 620.2,298.8 700.0,287.4"/>
+<path d="M62.0 312.6V78.1" stroke="#b45309"/><circle cx="62.0" cy="286.6" r="3.5" fill="#b45309"/>
+<path d="M141.8 324.4V155.7" stroke="#b45309"/><circle cx="141.8" cy="315.8" r="3.5" fill="#b45309"/>
+<path d="M221.5 333.5V288.9" stroke="#b45309"/><circle cx="221.5" cy="315.1" r="3.5" fill="#b45309"/>
+<path d="M301.2 323.1V188.5" stroke="#b45309"/><circle cx="301.2" cy="317.6" r="3.5" fill="#b45309"/>
+<path d="M381.0 315.8V220.9" stroke="#b45309"/><circle cx="381.0" cy="313.0" r="3.5" fill="#b45309"/>
+<path d="M460.8 325.9V287.3" stroke="#b45309"/><circle cx="460.8" cy="311.9" r="3.5" fill="#b45309"/>
+<path d="M540.5 315.9V275.2" stroke="#b45309"/><circle cx="540.5" cy="303.8" r="3.5" fill="#b45309"/>
+<path d="M620.2 314.1V212.7" stroke="#b45309"/><circle cx="620.2" cy="298.8" r="3.5" fill="#b45309"/>
+<path d="M700.0 310.5V174.0" stroke="#b45309"/><circle cx="700.0" cy="287.4" r="3.5" fill="#b45309"/>
+<rect x="62" y="34" width="12" height="12" fill="#b45309"/><text x="80" y="45">plain copy of all memory</text>
+<polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="62.0,364.2 141.8,364.0 221.5,363.9 301.2,363.3 381.0,362.7 460.8,360.4 540.5,357.2 620.2,350.3 700.0,337.1"/>
+<path d="M62.0 364.7V354.3" stroke="#1d4ed8"/><circle cx="62.0" cy="364.2" r="3.5" fill="#1d4ed8"/>
+<path d="M141.8 364.5V350.3" stroke="#1d4ed8"/><circle cx="141.8" cy="364.0" r="3.5" fill="#1d4ed8"/>
+<path d="M221.5 364.4V362.6" stroke="#1d4ed8"/><circle cx="221.5" cy="363.9" r="3.5" fill="#1d4ed8"/>
+<path d="M301.2 363.9V359.1" stroke="#1d4ed8"/><circle cx="301.2" cy="363.3" r="3.5" fill="#1d4ed8"/>
+<path d="M381.0 362.8V356.7" stroke="#1d4ed8"/><circle cx="381.0" cy="362.7" r="3.5" fill="#1d4ed8"/>
+<path d="M460.8 360.8V360.1" stroke="#1d4ed8"/><circle cx="460.8" cy="360.4" r="3.5" fill="#1d4ed8"/>
+<path d="M540.5 358.0V354.4" stroke="#1d4ed8"/><circle cx="540.5" cy="357.2" r="3.5" fill="#1d4ed8"/>
+<path d="M620.2 351.0V348.2" stroke="#1d4ed8"/><circle cx="620.2" cy="350.3" r="3.5" fill="#1d4ed8"/>
+<path d="M700.0 338.0V330.9" stroke="#1d4ed8"/><circle cx="700.0" cy="337.1" r="3.5" fill="#1d4ed8"/>
+<rect x="292" y="34" width="12" height="12" fill="#1d4ed8"/><text x="310" y="45">fork</text>
+</svg>

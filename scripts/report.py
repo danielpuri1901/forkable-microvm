@@ -12,6 +12,7 @@ from statistics import median
 
 ROOT = Path(__file__).resolve().parent.parent
 REALISTIC_MB = 64
+FORKS = 8
 BEGIN, END = "<!-- results: written by scripts/report.py -->\n", "<!-- end of results -->\n"
 
 
@@ -95,6 +96,19 @@ def block(summary, meta):
         f"{len(meta['rounds']) - 1} rounds.",
         f"The Mac was busy with other work: the 1 minute load average was {summary['load_1min']['min']} to {summary['load_1min']['max']}.",
         "Raw rows are in [results/forks.csv](results/forks.csv).",
+        "",
+        "## Paper and ours",
+        "",
+        "The paper is picoVMs (arXiv 2612.16603): Linux and KVM on x86, 4 KB pages, a server with 256 GB.",
+        "Ours is a tiny guest on a busy laptop with 16 KB pages, so the two columns are not a ranking.",
+        "",
+        "| item | paper | ours | gap |",
+        "|---|---|---|---|",
+        f"| fork of a 512 MB environment | 2.5 ms (Table 3) | {summary['writes']['1']['fork']['total_ms']['median'] / FORKS:.1f} ms with 1 MB written, new process included | ours starts a new process for every copy |",
+        f"| writing 64 MB after a fork | 99 ms, against 10 ms before (section 5.3) | {o['fork_held']['median']:.1f} ms against {o['no_fork']['median']:.1f} ms for the original, {n['fork']['write_ms']:.1f} ms in the copy | 4 times fewer pages here (16 KB, not 4 KB) |",
+        f"| memory of one more fork | 0.78 MB idle (section 5.3) | {summary['writes']['1']['fork']['extra_mb']:.0f} MB with 1 MB written | ours includes a whole host process |",
+        "| new random numbers in a copy | reseed by a write to `/dev/urandom` (section 4.3.1) | a generation id and seed in guest memory | ours has no guest kernel |",
+        "| exact replay | yes (section 5.4) | not built | |",
     ]
     return BEGIN + "\n".join(lines) + "\n" + END
 

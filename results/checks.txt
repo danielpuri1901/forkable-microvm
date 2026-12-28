@@ -1,0 +1,38 @@
+$ forkable-microvm check
+PASS memory hash equal after fork (0xf88d88ff58ba459d)
+PASS 41 registers equal after fork
+exit 0
+
+$ forkable-microvm isolate
+PASS original sees its own write at the shared address (saw 0x64)
+PASS original does not see the write of actor 1
+PASS original does not see the write of actor 2
+PASS copy 1 sees its own write at the shared address (saw 0x1)
+PASS copy 1 does not see the write of actor 0
+PASS copy 1 does not see the write of actor 2
+PASS copy 2 sees its own write at the shared address (saw 0x2)
+PASS copy 2 does not see the write of actor 0
+PASS copy 2 does not see the write of actor 1
+exit 0
+
+$ forkable-microvm isolate --leak
+PASS original sees its own write at the shared address (saw 0x64)
+FAIL original does not see the write of actor 1
+FAIL original does not see the write of actor 2
+FAIL copy 1 sees its own write at the shared address (saw 0x64)
+FAIL copy 1 does not see the write of actor 0
+FAIL copy 1 does not see the write of actor 2
+FAIL copy 2 sees its own write at the shared address (saw 0x64)
+FAIL copy 2 does not see the write of actor 0
+FAIL copy 2 does not see the write of actor 1
+exit 1
+
+$ forkable-microvm rng
+no generation id:  copy 1 [6e789e6aa1b965f4, 6c45d188009454f, f88bb8a8724c81ec]
+                   copy 2 [6e789e6aa1b965f4, 6c45d188009454f, f88bb8a8724c81ec]
+new generation id: copy 1 [f9cb1c656fc8998d, ca0fa05ae7beda82, 1dfd967221c87246]
+                   copy 2 [5757a1e78532095d, 7fb608668aa152d7, c75d2c200d18f7c7]
+PASS without a generation id the copies and the original draw the same numbers
+PASS with a new generation id they all draw different numbers
+exit 0
+

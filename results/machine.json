@@ -1,0 +1,75 @@
+{
+ "when_utc": "2026-12-28 09:21",
+ "chip": "Apple M2",
+ "memory_gb": 8,
+ "macos": "26.5",
+ "commit": "7c864d2",
+ "guest_mb": 512,
+ "forks": 8,
+ "rounds": [
+  {
+   "load_1_5_15": [
+    6.98,
+    5.97,
+    5.26
+   ],
+   "swap": "total = 10240.00M  used = 9197.75M  free = 1042.25M  (encrypted)"
+  },
+  {
+   "load_1_5_15": [
+    8.35,
+    6.39,
+    5.43
+   ],
+   "swap": "total = 11264.00M  used = 9898.62M  free = 1365.38M  (encrypted)"
+  },
+  {
+   "load_1_5_15": [
+    9.72,
+    6.75,
+    5.57
+   ],
+   "swap": "total = 11264.00M  used = 9774.06M  free = 1489.94M  (encrypted)"
+  },
+  {
+   "load_1_5_15": [
+    8.37,
+    6.65,
+    5.56
+   ],
+   "swap": "total = 11264.00M  used = 9736.56M  free = 1527.44M  (encrypted)"
+  },
+  {
+   "load_1_5_15": [
+    8.15,
+    6.68,
+    5.59
+   ],
+   "swap": "total = 11264.00M  used = 9570.44M  free = 1693.56M  (encrypted)"
+  },
+  {
+   "load_1_5_15": [
+    7.34,
+    6.57,
+    5.57
+   ],
+   "swap": "total = 11264.00M  used = 9740.94M  free = 1523.06M  (encrypted)"
+  },
+  {
+   "load_1_5_15": [
+    6.68,
+    6.45,
+    5.54
+   ],
+   "swap": "total = 11264.00M  used = 9770.31M  free = 1493.69M  (encrypted)"
+  },
+  {
+   "load_1_5_15": [
+    6.89,
+    6.51,
+    5.58
+   ],
+   "swap": "total = 11264.00M  used = 9674.31M  free = 1589.69M  (encrypted)"
+  }
+ ]
+}
