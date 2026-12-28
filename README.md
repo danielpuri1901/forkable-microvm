@@ -164,7 +164,7 @@ Only the tests catch it.
 - The time includes starting a new process for each copy, for the fork and for the baseline.
 - The numbers come from one Mac that was busy with other work. Look at the spread, not only the median.
 - Extra memory is the physical footprint that macOS reports for the processes. It is not a measure of the whole system.
-- The CI runner is a virtual machine. If it cannot create a VM, the VM tests are skipped there and run only on a real Mac. CI still checks the memory hand-over without a VM and the README numbers.
+- The VM tests have passed on a real Mac only. The CI workflow has not run yet. Its runner is a virtual machine that may refuse to create a VM, and then those tests are skipped there.
 
 ## Similar projects
 
