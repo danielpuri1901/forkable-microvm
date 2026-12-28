@@ -1,0 +1,20 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup component add rustfmt clippy
+      - run: cargo fmt --check
+      - run: cargo clippy --release --all-targets -- -D warnings
+      - run: ./scripts/sign.sh
+      - name: Can this runner create a VM?
+        run: ./target/release/forkable-microvm probe || echo "No VM on this runner. VM tests are skipped."
+      - run: cargo test --release -- --nocapture
+      - name: README, summary and chart match the result files
+        run: python3 scripts/report.py --check

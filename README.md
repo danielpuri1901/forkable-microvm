@@ -4,8 +4,9 @@ Fork a running microVM on an Apple Silicon Mac.
 The copy starts with the same memory and the same registers as the original.
 It is written in Rust with no crates.
 
+<!-- results: written by scripts/report.py -->
 No results yet.
-This file states what will be measured, before the first measurement run.
+<!-- end of results -->
 
 ## The number
 

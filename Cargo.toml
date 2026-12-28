@@ -1,0 +1,11 @@
+[package]
+name = "forkable-microvm"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Fork a running microVM on Apple Silicon"
+
+[dependencies]
+
+[profile.release]
+strip = false
