@@ -11,13 +11,32 @@ use std::{
 extern "C" {
     static mach_task_self_: u32;
     fn mach_make_memory_entry_64(task: u32, size: *mut u64, address: u64, flags: i32, entry: *mut u32, parent: u32) -> i32;
-    fn mach_vm_map(task: u32, address: *mut u64, size: u64, mask: u64, flags: i32, entry: u32, offset: u64, copy: u32, current: i32, maximum: i32, inherit: u32) -> i32;
+    fn mach_vm_map(
+        task: u32,
+        address: *mut u64,
+        size: u64,
+        mask: u64,
+        flags: i32,
+        entry: u32,
+        offset: u64,
+        copy: u32,
+        current: i32,
+        maximum: i32,
+        inherit: u32,
+    ) -> i32;
     fn mach_ports_lookup(task: u32, ports: *mut *mut u32, count: *mut u32) -> i32;
     fn mach_port_deallocate(task: u32, port: u32) -> i32;
     fn posix_spawnattr_init(attr: *mut *mut c_void) -> i32;
     fn posix_spawnattr_destroy(attr: *mut *mut c_void) -> i32;
     fn posix_spawnattr_set_registered_ports_np(attr: *mut *mut c_void, ports: *const u32, count: u32) -> i32;
-    fn posix_spawn(pid: *mut i32, path: *const c_char, actions: *const c_void, attr: *const *mut c_void, argv: *const *const c_char, env: *const *const c_char) -> i32;
+    fn posix_spawn(
+        pid: *mut i32,
+        path: *const c_char,
+        actions: *const c_void,
+        attr: *const *mut c_void,
+        argv: *const *const c_char,
+        env: *const *const c_char,
+    ) -> i32;
     fn waitpid(pid: i32, status: *mut i32, options: i32) -> i32;
     fn mmap(address: *mut c_void, len: usize, protection: i32, flags: i32, fd: i32, offset: i64) -> *mut c_void;
     fn munmap(address: *mut c_void, len: usize) -> i32;
@@ -110,7 +129,8 @@ pub fn wait(pid: i32) {
 /// Panics if a child that should still be running has ended.
 pub fn assert_running(pid: i32) {
     let mut status = 0;
-    assert_eq!(unsafe { waitpid(pid, &mut status, 1) }, 0, "the copy ended early"); // WNOHANG
+    // 1 is WNOHANG
+    assert_eq!(unsafe { waitpid(pid, &mut status, 1) }, 0, "the copy ended early");
 }
 
 /// Physical memory charged to this process, in bytes.

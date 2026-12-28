@@ -37,7 +37,9 @@ fn passes(args: &[&str]) {
 fn leak_is_caught(args: &[&str]) {
     let (ok, text) = run(args);
     assert!(!ok, "the leak went unnoticed");
-    for line in ["FAIL original does not see the write of actor 1", "FAIL copy 1 does not see the write of actor 0", "FAIL copy 1 does not see the write of actor 2"] {
+    for line in
+        ["FAIL original does not see the write of actor 1", "FAIL copy 1 does not see the write of actor 0", "FAIL copy 1 does not see the write of actor 2"]
+    {
         assert!(text.contains(line), "missing: {line}");
     }
 }

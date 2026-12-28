@@ -84,9 +84,7 @@ impl Guest {
     fn fill(&self, offset: usize, len: usize, value: u64) {
         match &self.vm {
             Some(vm) => vm.fill(offset, len, value),
-            None => (offset..offset + len)
-                .step_by(8)
-                .for_each(|at| unsafe { (self.ram.add(at) as *mut u64).write_volatile(value) }),
+            None => (offset..offset + len).step_by(8).for_each(|at| unsafe { (self.ram.add(at) as *mut u64).write_volatile(value) }),
         }
     }
 
@@ -281,9 +279,7 @@ fn bench(mode: &str, guest_mb: usize, write_mb: usize, forks: usize) {
     let guest = Guest::new(guest_mb * MB, true);
     let control = Control(mach::allocate(CONTROL));
     let len = write_mb * MB;
-    let row = |i: usize, prepare: u64, total: u64, write: u64, bytes: u64| {
-        println!("{mode},{guest_mb},{write_mb},{i},{prepare},{total},{write},{bytes}")
-    };
+    let row = |i: usize, prepare: u64, total: u64, write: u64, bytes: u64| println!("{mode},{guest_mb},{write_mb},{i},{prepare},{total},{write},{bytes}");
     if mode == "original" {
         let vm = guest.vm.as_ref().unwrap();
         vm.fill(DATA, len, 1); // the first write is not timed
