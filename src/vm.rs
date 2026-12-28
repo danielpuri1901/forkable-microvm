@@ -199,7 +199,7 @@ impl Vm {
 
     /// The guest writes `value` into every 8 bytes of `offset..offset + len`.
     pub fn fill(&self, offset: usize, len: usize, value: u64) {
-        assert!(len > 0 && len % 16 == 0);
+        assert!(len > 0 && len.is_multiple_of(16));
         let start = BASE + offset as u64;
         self.call(1, [start, start + len as u64, value]);
     }

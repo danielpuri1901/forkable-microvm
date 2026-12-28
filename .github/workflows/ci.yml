@@ -12,9 +12,14 @@ jobs:
       - run: rustup component add rustfmt clippy
       - run: cargo fmt --check
       - run: cargo clippy --release --all-targets -- -D warnings
+      # A style error must not hide the test results.
       - run: ./scripts/sign.sh
+        if: ${{ !cancelled() }}
       - name: Can this runner create a VM?
+        if: ${{ !cancelled() }}
         run: ./target/release/forkable-microvm probe || echo "No VM on this runner. VM tests are skipped."
       - run: cargo test --release -- --nocapture
+        if: ${{ !cancelled() }}
       - name: README, summary and chart match the result files
+        if: ${{ !cancelled() }}
         run: python3 scripts/report.py --check
