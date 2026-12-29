@@ -1,5 +1,25 @@
 # forkable-microvm
 
+**Copies a running virtual machine on a Mac, 6 times faster than a normal copy.**
+
+AI agents often work inside a small virtual machine, so they cannot break the real computer.
+Sometimes you want to go back to one moment and try another choice.
+For that you need a copy of the machine while it runs.
+A normal copy moves all of its memory.
+This one shares the memory and copies only the parts that change later.
+
+**Result:** 8 copies took 166 ms in total.
+8 normal copies took 988 ms.
+
+**Why Rust:** Rust works close to the hardware, like C, and its compiler catches many memory mistakes.
+Amazon uses it for the small virtual machines behind Lambda.
+This project talks straight to the virtual machine system of macOS, without extra libraries.
+
+**Limit:** the machine inside is a tiny test program, not Linux.
+
+<details>
+<summary>How to run it, all numbers, and how it was tested</summary>
+
 Fork a running microVM on an Apple Silicon Mac.
 The copy starts with the same memory and the same registers as the original.
 It is written in Rust with no crates.
@@ -185,3 +205,5 @@ It does only that, and it measures the writes that come after.
 - Brooker, Catangiu, Danilov, Graf, MacCarthaigh and Sandu, "Restoring Uniqueness in MicroVM Snapshots", [arXiv 2102.12892](https://arxiv.org/abs/2102.12892).
 
 MIT license.
+
+</details>
